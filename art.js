@@ -1,0 +1,32 @@
+'use strict';
+/* every picture except the characters is drawn here */
+const K='#2b211d',P=(d,f,w=5)=>`<path d="${d}" fill="${f}" stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`,F=(d,f,o=1)=>`<path d="${d}" fill="${f}" opacity="${o}"/>`;
+const svg=(w,h,x,c='',a='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" class="${c}" ${a} aria-hidden="true">${x}</svg>`;
+const STAR='M32 5 L40 23 L60 25 L45 38 L50 58 L32 47 L14 58 L19 38 L4 25 L24 23Z';
+const zig=(x0,x1,y,h,n)=>{let d=`M${x0} ${y}`,s=(x1-x0)/n;for(let i=0;i<n;i++)d+=`l${s/2} ${-h}l${s/2} ${h}`;return d+'Z'};
+const A={
+star:f=>svg(64,64,P(STAR,f?'#f6b62f':'#e6d9bd',4)),
+home:svg(48,48,P('M6 24 L24 7 L42 24 H37 V41 H11 V24Z','#e2573c',4)+F('M20 41V29h8v12z','#2b211d')),
+again:svg(48,48,`<path d="M39 24a15 15 0 1 1-5-11" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round"/>`+F('M41 4v16H25z',K)),
+snd:on=>svg(48,48,P('M6 18h8l12-10v32L14 30H6z',on?'#1b9a94':'#bbb',4)+(on?`<path d="M33 17q6 7 0 14M39 11q11 13 0 26" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`:`<path d="M33 18l11 12M44 18L33 30" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`)),
+date:svg(60,44,P('M8 24C8 8 28 4 42 10C56 16 56 32 44 37C28 43 8 40 8 24Z','#8a4418',4)+F('M18 15C26 10 36 12 42 16C34 15 26 16 20 20Z','#d48a4a')+P('M44 12L56 6L54 20Z','#e8c26a',3)),
+/* woven food cover */
+lid:(a,b)=>{const c='M10 176C14 96 52 34 92 22L92 12C92 2 108 2 108 12L108 22C148 34 186 96 190 176Z';return svg(200,190,`<g>${P(c,'#f4d9a0',6)}<clipPath id="q${a.slice(1)}"><path d="${c}"/></clipPath><g clip-path="url(#q${a.slice(1)})"><path d="M0 150H200V176H0Z" fill="${a}"/>${F(zig(0,200,146,24,9),b)}<path d="M0 88H200V104H0Z" fill="${a}"/>${F(zig(20,180,84,18,8),b)}<path d="M60 38H140V50H60Z" fill="${a}"/><path d="M150 40Q176 100 176 180H200V20Z" fill="${K}" opacity=".16"/></g>${P(c,'none',6)}${P('M4 170H196V184H4Z',b,5)}</g>`,'lid')},
+pot:svg(200,190,`<path d="M74 44q-12-14 0-26M104 40q-12-14 0-28M132 44q-12-14 0-26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/>`+P('M22 104H4V126H24M178 104H196V126H176','#7c8a92',6)+P('M18 90H182C184 140 170 180 136 184H64C30 180 16 140 18 90Z','#a9b8bf',6)+F('M150 94H179C180 140 168 176 136 181H120C146 170 152 130 150 94Z',K,.2)+F('M34 102H46C44 130 50 150 60 164C42 150 34 130 34 102Z','#fff',.6)+P('M10 78Q100 34 190 78V94H10Z','#c9d5da',6)+P('M86 52Q86 36 100 36Q114 36 114 52Z','#e2573c',5),'in'),
+none:svg(200,190,P('M70 150C70 134 90 130 104 136C118 142 118 158 106 163C90 169 70 166 70 150Z','#8a4418',5)+P('M106 138L120 132L118 146Z','#e8c26a',4),'in'),
+rock:svg(110,84,P('M6 80C4 54 22 44 32 24C44 2 74 6 82 26C98 38 108 56 104 80Z','#a58f7c',5)+F('M70 18C96 34 104 60 101 78H72C86 60 82 36 70 18Z',K,.22)+F('M34 34C40 22 50 18 58 18C48 26 42 34 38 46Z','#fff',.4)),
+bush:svg(110,84,P('M12 80C-2 60 14 44 24 46C22 24 44 14 54 26C66 8 92 20 88 42C108 46 108 70 98 80Z','#6f9a3d',5)+F('M74 26C98 34 100 66 92 77H64C88 66 84 44 74 26Z',K,.2)+`<path d="M34 62l8-12M58 50l-4-12M70 66l10-10" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`),
+jar:svg(110,84,P('M34 14H76V24C98 32 102 56 86 80H24C8 56 12 32 34 24Z','#c9713c',5)+F('M70 26C92 34 96 56 82 78H62C80 60 80 40 70 26Z',K,.2)+P('M16 46H94V56H16Z','#f4d9a0',4)),
+palm:svg(160,260,P('M74 256C80 190 78 130 72 82H90C96 130 98 190 98 256Z','#a8743f',5)+`<path d="M78 120l16-6M78 150l18-6M79 180l18-6M79 210l18-6" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`+P('M80 80C40 40 14 54 4 88C32 70 56 74 80 84Z','#4f9147')+P('M80 80C60 20 28 8 8 22C40 30 56 50 78 84Z','#62a84f')+P('M82 80C100 20 132 8 152 22C120 30 104 50 84 84Z','#4f9147')+P('M82 80C122 40 148 54 158 88C130 70 104 74 82 84Z','#62a84f')+P('M80 84C60 90 50 108 52 126C66 116 76 100 84 86C92 100 100 116 114 126C114 108 104 90 80 84Z','#4f9147')),
+/* Najdi mud house used as a home button */
+house:(c,d)=>{let t='M8 196V44';for(let i=0;i<8;i++)t+=`l12 0l11.75-26l11.75 26l12 0`;return svg(400,200,P(t+'V196Z',c,6)+`<path d="M11 170H377V193H11Z" fill="${d}"/>`+[0,1,2,3,4,5,6,7,8,9,10].map(i=>F(`M${190+i*17} 76l8-15l8 15z`,'#fff6e0',.9)).join('')+P('M24 196V108Q24 66 78 66Q132 66 132 108V196Z',d,5),'','preserveAspectRatio="none"')},
+};
+const hills=(c1,c2)=>F('M0 560Q90 500 200 545T400 520V900H0Z',c1)+F('M0 640Q120 580 240 630T400 610V900H0Z',c2);
+const sun=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*1.35}" fill="#fff3c4" opacity=".5"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ffe07a"/>`;
+const cloud=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 30C-6 12 16 4 26 12C34-8 66-6 70 12C88 6 102 18 96 30Z" fill="#fff" opacity=".9"/>`;
+const BG={
+home:svg(400,900,`<rect width="400" height="900" fill="#6cc8e2"/>`+sun(330,190,44)+cloud(30,190,1)+cloud(210,250,.7)+F('M0 330Q100 270 220 320T400 290V900H0Z','#f7dc9b')+F('M0 540Q120 490 250 540T400 520V900H0Z','#f0c878')+F('M0 740Q140 690 260 740T400 720V900H0Z','#e5b262'),'bg','preserveAspectRatio="xMidYMid slice"'),
+room:svg(400,900,(()=>{let o=`<rect width="400" height="900" fill="#f3e1bd"/><rect y="330" width="400" height="570" fill="#c96f45"/>`;for(let i=0;i<10;i++)o+=F(`M${i*40} 330l20-34l20 34z`,'#c96f45');for(let i=0;i<14;i++)o+=F(`M${i*30-6} 372l12 20l-12 20l-12-20z`,'#f3e1bd');o+=`<rect x="24" y="185" width="84" height="106" rx="42" fill="#6cc8e2" stroke="${K}" stroke-width="5"/><rect x="292" y="185" width="84" height="106" rx="42" fill="#6cc8e2" stroke="${K}" stroke-width="5"/>`;return o+`<path d="M66 187V289M334 187V289" stroke="${K}" stroke-width="4"/>`})(),'bg','preserveAspectRatio="none"'),
+mat:svg(400,300,(()=>{let o=`<rect width="400" height="300" fill="#a92f2a"/><path d="M0 2H400" stroke="${K}" stroke-width="5"/><rect y="12" width="400" height="26" fill="${K}"/>`+F(zig(0,400,38,24,14),'#fff6e0')+`<rect y="224" width="400" height="34" fill="${K}"/>`+F(zig(0,400,258,32,12),'#f6b62f')+`<rect y="270" width="400" height="8" fill="#fff6e0"/>`;for(let i=0;i<7;i++)o+=F(`M${i*66} 100l16 26l-16 26l-16-26z`,'#7f1f1f');return o})(),'','preserveAspectRatio="none"'),
+farm:svg(400,900,`<rect width="400" height="900" fill="#8ed6e6"/>`+cloud(250,150,1)+cloud(120,215,.6)+F('M0 300Q110 255 220 290T400 270V900H0Z','#b9d27a')+F('M0 345H400V900H0Z','#9cc25f')+(()=>{let o='';for(let i=0;i<9;i++)o+=P(`M${i*50+4} 350V300l9-12l9 12V350Z`,'#fff6e0',4);return P('M0 312H400V324H0ZM0 334H400V344H0Z','#fff6e0',4)+o})()+F('M0 690H400V900H0Z','#7fa947'),'bg','preserveAspectRatio="none"'),
+};
